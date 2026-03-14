@@ -1,0 +1,7 @@
+services:
+  mcp-streamable:
+    build: .
+    container_name: mcp-streamable
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
