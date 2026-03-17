@@ -2,6 +2,8 @@ from starlette.responses import JSONResponse
 
 from mcp.server.fastmcp import FastMCP
 
+from app.middleware import ToonMiddleware
+
 mcp = FastMCP(
     "my-local-mcp",
     stateless_http=True,
@@ -35,4 +37,4 @@ def reverse_text(text: str) -> str:
     return text[::-1]
 
 
-app = mcp.streamable_http_app()
+app = ToonMiddleware(mcp.streamable_http_app())
